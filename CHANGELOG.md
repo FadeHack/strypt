@@ -19,6 +19,14 @@ The format follows [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/
 
 ## [Unreleased]
 
+### Changed
+
+- Three crates the app depends on indirectly are bumped to patch releases, because `cargo-deny`
+  started failing on them: `clipboard-win` 5.4.3 and `async-executor` 1.14.1, whose earlier
+  versions were yanked, and `rustix` 1.1.6 for RUSTSEC-2026-0486. That advisory covers rustix's
+  extended-attribute functions, which neither strypt nor any crate it depends on calls. No change
+  to what strypt removes.
+
 ## [0.3.0] - 2026-10-22
 
 ### Added
